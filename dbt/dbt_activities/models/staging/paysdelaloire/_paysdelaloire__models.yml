@@ -32,9 +32,6 @@ models:
       - name: postal_code
         description: Postal code, as text
 
-      - name: postal_office
-        description: Postal distribution office
-
       - name: city_name
         description: Commune where the activity takes place
 
@@ -54,8 +51,11 @@ models:
         data_tests:
           - not_null
 
-      - name: transport_tips
+      - name: acces
         description: Directions and location details of the offer
+
+      - name: place_description
+        description: Description of location
 
       - name: mobile_phone_number
         description: Mobile phone number
@@ -72,26 +72,14 @@ models:
       - name: website
         description: Website URL
 
-      - name: video_url
-        description: URL to access the video
-
-      - name: code_integration_video
-        description: Embed code to integrate a video
-
       - name: plateforme_type
         description: Video platform or URL type
 
-      - name: tripadvisor_widget
-        description: Tripadvisor widget
+      - name: services
+        description: Provided services
 
-      - name: activity_sector
-        description: Activity sector
-
-      - name: quality_label
-        description: Quality labels associated with the offer
-
-      - name: accessibility_label
-        description: Accessibility label for disabled tourists ("Tourisme & Handicap")
+      - name: equipments
+        description: Equipment available at the leisure site
 
       - name: animal_acceptance
         description: Whether animals are accepted
@@ -103,6 +91,12 @@ models:
       - name: animal_acceptance_info
         description: Additional information on animal acceptance
 
+      - name: labels
+        description: Labels
+
+      - name: accessibility_label
+        description: Accessibility label for disabled tourists ("Tourisme & Handicap")
+
       - name: group_acceptance
         description: Whether groups are accepted
         data_tests:
@@ -110,34 +104,26 @@ models:
               arguments:
                 values: ['oui', 'non']
 
-      - name: maximum_group_size
-        description: Maximum number of people in a group
+      - name: provided_service
+        description: Category of provided service
 
-      - name: minimum_group_size
-        description: Minimum number of people in a group
+      - name: type_of_mobile_package
+        description: Type of mobile formula
+
+      - name: sports_activity
+        description: Sports activity offered
+
+      - name: activity_type
+        description: Type of cultural activity offered
 
       - name: languages
         description: Languages spoken at the reception
 
-      - name: wine_appellation
-        description: Wine appellation (e.g. AOC, IGP). Degustation-only, to review.
+      - name: audio_guide_languages
+        description: Audio guide languages
 
-      - name: free_tastings
-        description: Whether tastings are free of charge. Degustation-only, to review.
-        data_tests:
-          - accepted_values:
-              arguments:
-                values: ['oui', 'non']
-
-      - name: tasting_room
-        description: Whether an equipped tasting room is available. Degustation-only, to review.
-        data_tests:
-          - accepted_values:
-              arguments:
-                values: ['oui', 'non']
-
-      - name: on_site_sales
-        description: Whether on-site sales are available. Degustation-only, to review.
+      - name: regular_self_guided_individual_visits
+        description: Self-guided visits for individuals offered on a regular basis
         data_tests:
           - accepted_values:
               arguments:
@@ -145,37 +131,6 @@ models:
 
       - name: duration_individual_visit
         description: Duration of the visit for individual visitors
-
-      - name: duration_group_visit
-        description: Duration of the visit for groups
-
-      - name: regular_guided_group_visits
-        description: Guided group visits offered on a regular basis
-        data_tests:
-          - accepted_values:
-              arguments:
-                values: ['oui', 'non']
-
-      - name: guided_group_visit_on_request
-        description: Guided group visits available on request
-        data_tests:
-          - accepted_values:
-              arguments:
-                values: ['oui', 'non']
-
-      - name: regular_self_guided_group_visits
-        description: Self-guided group visits offered on a regular basis
-        data_tests:
-          - accepted_values:
-              arguments:
-                values: ['oui', 'non']
-
-      - name: regular_educational_group_visits
-        description: Educational group visits offered on a regular basis
-        data_tests:
-          - accepted_values:
-              arguments:
-                values: ['oui', 'non']
 
       - name: regular_guided_individual_visits
         description: Guided visits for individuals offered on a regular basis
@@ -191,18 +146,96 @@ models:
               arguments:
                 values: ['oui', 'non']
 
+      - name: visitelanguespanneaux
+        description: Languages ​​of the information panels
+
       - name: languages_of_guided_visits
         description: Languages spoken during guided visits
 
-      - name: regular_self_guided_individual_visits
-        description: Self-guided visits for individuals offered on a regular basis
+      - name: additional_info
+        description: Additional information about visits
+
+      - name: regular_self_guided_group_visits
+        description: Self-guided group visits offered on a regular basis
         data_tests:
           - accepted_values:
               arguments:
                 values: ['oui', 'non']
 
-      - name: activity_type
-        description: Types of offers proposed
+      - name: regular_educational_group_visits
+        description: Educational group visits offered on a regular basis
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ['oui', 'non']
+
+      - name: regular_guided_group_visits
+        description: Guided group visits offered on a regular basis
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ['oui', 'non']
+
+      - name: guided_group_visit_on_request
+        description: Guided group visits available on request
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ['oui', 'non']
+
+      - name: duration_group_visit
+        description: Duration of the visit for groups
+
+      - name: activity_locations
+        description: Places for practicing leisure activities
+
+      - name: departure_point
+        description: Starting point of the tour
+
+      - name: arrival_point
+        description: Destination point of the tour
+
+      - name: year_round
+        description: Offer available year-round
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ['oui', 'non']
+
+      - name: opening_hours
+        description: Opening Hours
+
+      - name: resa_direct
+        description: ResaDirecte
+
+      - name: online_booking_center
+        description: Online Booking Center
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ['oui', 'non']
+
+      - name: online_booking_center_contacts
+        description: "Online booking center name: online booking URL / central phone number / central email address"
+
+      - name: prices
+        description: Prices
+
+      - name: free_rate
+        description: Free rate
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ['oui', 'non']
+
+      - name: payments_methods
+        description: Accepted payment methods
+
+      - name: location
+        description: Location
+
+      - name: department
+        description: Department
 
       - name: is_address_given
         description: True when at least one of the four address lines is filled
@@ -246,4 +279,3 @@ models:
         description: Hash of the source row
         data_tests:
           - not_null
-          
