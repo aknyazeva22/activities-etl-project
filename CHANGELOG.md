@@ -9,6 +9,8 @@ Versions 0.1.0 to 0.6.0 were reconstructed from git history.
 
 ## [Unreleased]
 
+## [0.8.0] - 2026-12-03 — Move to activities as a data source
+
 ### Changed
 - Column names have been updated to reflect the new data source (#3)
 - dbt models and Dagster assets renamed from degustations to activities (#2)

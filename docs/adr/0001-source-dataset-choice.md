@@ -90,7 +90,7 @@ added later as new sources.
 - [x] Check the activities dataset schema and its update frequency
 - [x] Decide the business key for an activity
 - [x] Rename models and assets, and update the README
-- [ ] Rewrite test fixtures to the activities schema
+- [x] Rewrite test fixtures to the activities schema
 - [x] Add a CHANGELOG entry under `Changed` (source switch) and `Removed`
   (degustation source)
 
