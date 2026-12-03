@@ -10,7 +10,7 @@ Versions 0.1.0 to 0.6.0 were reconstructed from git history.
 ## [Unreleased]
 
 ### Changed
-- Column names have been updated to reflect the new data source (#2)
+- Column names have been updated to reflect the new data source (#3)
 - dbt models and Dagster assets renamed from degustations to activities (#2)
 - dbt macros renamed (`75dfe3d`)
 - dbt project reorganised: `staging/paysdelaloire/` and `intermediate/` layers, dbt naming conventions (`stg_<source>__<entity>`, `int_...`), yml files next to their models (`3302d19`, `75dfe3d`)
