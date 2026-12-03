@@ -279,4 +279,3 @@ models:
         description: Hash of the source row
         data_tests:
           - not_null
-          
